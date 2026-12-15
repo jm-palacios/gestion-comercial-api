@@ -39,7 +39,7 @@ El esquema contempla 11 entidades: `Localidad`, `Cliente`, `Proveedor`, `Articul
 ```text
 gestion-comercial-api/
 ├── docs/
-│   └── der.png
+│   └── DER_gestion_comercial_api.drawio.png
 ├── src/
 │   ├── config/
 │   ├── controllers/
@@ -60,7 +60,7 @@ gestion-comercial-api/
 1. Clonar el repositorio e instalar dependencias:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/jm-palacios/gestion-comercial-api
 cd gestion-comercial-api
 npm install
 ```
