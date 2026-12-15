@@ -24,7 +24,7 @@ Este backend migra esa lógica a una API con base de datos relacional para valid
 
 El esquema contempla 11 entidades: `Localidad`, `Cliente`, `Proveedor`, `Articulo`, `Presupuesto`, `PresupuestoDetalle`, `Factura`, `FacturaDetalle`, `Movimiento`, `CuentaCorriente` y `CtaCteDetalle`.
 
-![DER](./docs/der.png)
+![DER](./docs/DER_gestion_comercial_api.drawio.png)
 
 ## Tecnologías
 
