@@ -1,26 +1,52 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Articulo extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
+      Articulo.belongsTo(models.Proveedor, {
+        foreignKey: "idProveedorFK",
+        targetKey: "idPK",
+        as: "proveedor",
+      });
+      Articulo.hasMany(models.PresupuestoDetalle, {
+        foreignKey: "idArticuloFK",
+        sourceKey: "idPK",
+        as: "presupuestoDetalles",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+      Articulo.hasMany(models.FacturaDetalle, {
+        foreignKey: "idArticuloFK",
+        sourceKey: "idPK",
+        as: "facturaDetalles",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+      Articulo.hasMany(models.Movimiento, {
+        foreignKey: "idArticuloFK",
+        sourceKey: "idPK",
+        as: "movimientos",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
     }
   }
-  Articulo.init({
-    nombre: DataTypes.STRING,
-    precio_base: DataTypes.DECIMAL,
-    stock_inicial: DataTypes.INTEGER,
-    idProveedorFK: DataTypes.INTEGER
-  }, {
-    sequelize,
-    modelName: 'Articulo',
-  });
+  Articulo.init(
+    {
+      idPK: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      nombre: DataTypes.STRING,
+      precio_base: DataTypes.DECIMAL,
+      stock_inicial: DataTypes.INTEGER,
+      idProveedorFK: DataTypes.INTEGER,
+    },
+    {
+      sequelize,
+      modelName: "Articulo",
+    },
+  );
   return Articulo;
 };

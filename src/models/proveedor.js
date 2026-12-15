@@ -1,26 +1,38 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Proveedor extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
+      Proveedor.belongsTo(models.Localidad, {
+        foreignKey: "idLocalidadFK",
+        targetKey: "idPK",
+        as: "localidad",
+      });
+      Proveedor.hasMany(models.Articulo, {
+        foreignKey: "idProveedorFK",
+        sourceKey: "idPK",
+        as: "articulos",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
     }
   }
-  Proveedor.init({
-    nombre: DataTypes.STRING,
-    calle: DataTypes.STRING,
-    numero: DataTypes.STRING,
-    idLocalidadFK: DataTypes.INTEGER
-  }, {
-    sequelize,
-    modelName: 'Proveedor',
-  });
+  Proveedor.init(
+    {
+      idPK: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      nombre: DataTypes.STRING,
+      calle: DataTypes.STRING,
+      numero: DataTypes.STRING,
+      idLocalidadFK: DataTypes.INTEGER,
+    },
+    {
+      sequelize,
+      modelName: "Proveedor",
+    },
+  );
   return Proveedor;
 };

@@ -1,28 +1,38 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class CtaCteDetalle extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
+      CtaCteDetalle.belongsTo(models.CuentaCorriente, {
+        foreignKey: "idCuentaCorrienteFK",
+        targetKey: "idPK",
+        as: "cuentaCorriente",
+      });
+      CtaCteDetalle.belongsTo(models.Factura, {
+        foreignKey: { name: "nFacturaFK", allowNull: true },
+        targetKey: "nFacturaPK",
+        as: "factura",
+      });
     }
   }
-  CtaCteDetalle.init({
-    idCuentaCorrienteFK: DataTypes.INTEGER,
-    nFacturaFK: DataTypes.INTEGER,
-    fecha: DataTypes.DATE,
-    tipo: DataTypes.STRING,
-    monto: DataTypes.DECIMAL,
-    observacion: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'CtaCteDetalle',
-  });
+  CtaCteDetalle.init(
+    {
+      idPK: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      idCuentaCorrienteFK: DataTypes.INTEGER,
+      nFacturaFK: DataTypes.INTEGER,
+      fecha: DataTypes.DATE,
+      tipo: DataTypes.STRING,
+      monto: DataTypes.DECIMAL,
+      observacion: DataTypes.STRING,
+    },
+    {
+      sequelize,
+      modelName: "CtaCteDetalle",
+    },
+  );
   return CtaCteDetalle;
 };

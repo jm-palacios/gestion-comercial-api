@@ -1,28 +1,52 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Factura extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
+      Factura.belongsTo(models.Cliente, {
+        foreignKey: "idClienteFK",
+        targetKey: "idPK",
+        as: "cliente",
+      });
+      Factura.belongsTo(models.Presupuesto, {
+        foreignKey: { name: "nPresupuestoFK", allowNull: true },
+        targetKey: "nPresupuestoPK",
+        as: "presupuesto",
+      });
+      Factura.hasMany(models.FacturaDetalle, {
+        foreignKey: "nFacturaFK",
+        sourceKey: "nFacturaPK",
+        as: "detalles",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+      Factura.hasMany(models.CtaCteDetalle, {
+        foreignKey: "nFacturaFK",
+        sourceKey: "nFacturaPK",
+        as: "movimientosCtaCte",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
     }
   }
-  Factura.init({
-    fecha: DataTypes.DATE,
-    condicionDePago: DataTypes.STRING,
-    idClienteFK: DataTypes.INTEGER,
-    nPresupuestoFK: DataTypes.INTEGER,
-    estado: DataTypes.STRING,
-    total: DataTypes.DECIMAL
-  }, {
-    sequelize,
-    modelName: 'Factura',
-  });
+  Factura.init(
+    {
+      nFacturaPK: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      fecha: DataTypes.DATE,
+      condicionDePago: DataTypes.STRING,
+      idClienteFK: DataTypes.INTEGER,
+      nPresupuestoFK: DataTypes.INTEGER,
+      estado: DataTypes.STRING,
+      total: DataTypes.DECIMAL,
+    },
+    {
+      sequelize,
+      modelName: "Factura",
+    },
+  );
   return Factura;
 };

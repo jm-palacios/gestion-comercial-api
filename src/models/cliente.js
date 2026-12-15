@@ -1,28 +1,54 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Cliente extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
+      Cliente.belongsTo(models.Localidad, {
+        foreignKey: "idLocalidadFK",
+        targetKey: "idPK",
+        as: "localidad",
+      });
+      Cliente.hasMany(models.Presupuesto, {
+        foreignKey: "idClienteFK",
+        sourceKey: "idPK",
+        as: "presupuestos",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+      Cliente.hasMany(models.Factura, {
+        foreignKey: "idClienteFK",
+        sourceKey: "idPK",
+        as: "facturas",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+      Cliente.hasOne(models.CuentaCorriente, {
+        foreignKey: "idClienteFK",
+        sourceKey: "idPK",
+        as: "cuentaCorriente",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
     }
   }
-  Cliente.init({
-    nombre: DataTypes.STRING,
-    apellido: DataTypes.STRING,
-    telefonos: DataTypes.STRING,
-    calle: DataTypes.STRING,
-    numero: DataTypes.STRING,
-    idLocalidadFK: DataTypes.INTEGER
-  }, {
-    sequelize,
-    modelName: 'Cliente',
-  });
+  Cliente.init(
+    {
+      idPK: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      nombre: DataTypes.STRING,
+      apellido: DataTypes.STRING,
+      telefonos: DataTypes.STRING,
+      calle: DataTypes.STRING,
+      numero: DataTypes.STRING,
+      idLocalidadFK: DataTypes.INTEGER,
+    },
+    {
+      sequelize,
+      modelName: "Cliente",
+    },
+  );
   return Cliente;
 };

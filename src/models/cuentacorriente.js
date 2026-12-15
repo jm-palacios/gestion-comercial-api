@@ -1,25 +1,37 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class CuentaCorriente extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
+      CuentaCorriente.belongsTo(models.Cliente, {
+        foreignKey: "idClienteFK",
+        targetKey: "idPK",
+        as: "cliente",
+      });
+      CuentaCorriente.hasMany(models.CtaCteDetalle, {
+        foreignKey: "idCuentaCorrienteFK",
+        sourceKey: "idPK",
+        as: "detalles",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
     }
   }
-  CuentaCorriente.init({
-    idClienteFK: DataTypes.INTEGER,
-    saldoPendiente: DataTypes.DECIMAL,
-    fechaActualizacion: DataTypes.DATE
-  }, {
-    sequelize,
-    modelName: 'CuentaCorriente',
-  });
+  CuentaCorriente.init(
+    {
+      idPK: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      idClienteFK: DataTypes.INTEGER,
+      saldoPendiente: DataTypes.DECIMAL,
+      fechaActualizacion: DataTypes.DATE,
+    },
+    {
+      sequelize,
+      modelName: "CuentaCorriente",
+    },
+  );
   return CuentaCorriente;
 };
