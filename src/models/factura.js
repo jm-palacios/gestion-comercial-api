@@ -46,6 +46,7 @@ module.exports = (sequelize, DataTypes) => {
     {
       sequelize,
       modelName: "Factura",
+      tableName: "Facturas",
     },
   );
   return Factura;
