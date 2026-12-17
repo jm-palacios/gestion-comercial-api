@@ -11,9 +11,23 @@ module.exports = {
       },
       nFacturaFK: {
         type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Facturas",
+          key: "nFacturaPK",
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       idArticuloFK: {
         type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Articulos",
+          key: "idPK",
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       cantidad: {
         type: Sequelize.INTEGER,

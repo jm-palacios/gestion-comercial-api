@@ -11,6 +11,14 @@ module.exports = {
       },
       idClienteFK: {
         type: Sequelize.INTEGER,
+        allowNull: false,
+        unique: true,
+        references: {
+          model: "Clientes",
+          key: "idPK",
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       saldoPendiente: {
         type: Sequelize.DECIMAL,

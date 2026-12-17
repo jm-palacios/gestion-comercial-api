@@ -1,4 +1,6 @@
 "use strict";
+const { TIPOS_MOVIMIENTO } = require("../config/constants")
+
 const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Movimiento extends Model {
@@ -25,7 +27,16 @@ module.exports = (sequelize, DataTypes) => {
       idArticuloFK: DataTypes.INTEGER,
       idFacturaDetalleFK: DataTypes.INTEGER,
       fecha: DataTypes.DATE,
-      tipo: DataTypes.STRING,
+      tipo: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {
+          isIn: {
+            args: [TIPOS_MOVIMIENTO],
+            msg: `El tipo debe ser uno de : ${TIPOS_MOVIMIENTO.join(", ")}`,
+          }
+        }
+      },
       cantidad: DataTypes.INTEGER,
       motivo: DataTypes.STRING,
     },

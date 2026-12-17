@@ -1,4 +1,6 @@
 "use strict";
+const { TIPOS_MOVIMIENTO, aListaSql } = require("../config/constants");
+ 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -11,15 +13,29 @@ module.exports = {
       },
       idArticuloFK: {
         type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Articulos",
+          key: "idPK",
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       idFacturaDetalleFK: {
         type: Sequelize.INTEGER,
+        allowNull: true,
+        references: {
+          model: "FacturaDetalles",
+          key: "idPK",
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       fecha: {
         type: Sequelize.DATE,
       },
       tipo: {
-        type: Sequelize.STRING,
+       type: Sequelize.literal(`TEXT NOT NULL CHECK (tipo IN (${aListaSql(TIPOS_MOVIMIENTO)}))`),
       },
       cantidad: {
         type: Sequelize.INTEGER,

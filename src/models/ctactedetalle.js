@@ -1,4 +1,6 @@
 "use strict";
+const { TIPOS_CTA_CTE } = require("../config/constants");
+
 const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class CtaCteDetalle extends Model {
@@ -25,7 +27,16 @@ module.exports = (sequelize, DataTypes) => {
       idCuentaCorrienteFK: DataTypes.INTEGER,
       nFacturaFK: DataTypes.INTEGER,
       fecha: DataTypes.DATE,
-      tipo: DataTypes.STRING,
+      tipo: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {
+          isIn: {
+            args: [TIPOS_CTA_CTE],
+            msg: `El tipo debe ser uno de: ${TIPOS_CTA_CTE.join(", ")}`,
+          },
+        },
+      },
       monto: DataTypes.DECIMAL,
       observacion: DataTypes.STRING,
     },

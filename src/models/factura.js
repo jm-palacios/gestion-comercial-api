@@ -1,4 +1,6 @@
 "use strict";
+const { CONDICIONES_PAGO, ESTADOS_FACTURA, COEFICIENTES_PAGO } = require("../config/constants");
+
 const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class Factura extends Model {
@@ -37,10 +39,29 @@ module.exports = (sequelize, DataTypes) => {
         autoIncrement: true,
       },
       fecha: DataTypes.DATE,
-      condicionDePago: DataTypes.STRING,
+      condicionDePago: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        validate: {
+          isIn: {
+            args: [CONDICIONES_PAGO],
+            msg: `La condicion de pago debe ser una de: ${CONDICIONES_PAGO.join(", ")}`,
+          },
+        },
+      },
       idClienteFK: DataTypes.INTEGER,
       nPresupuestoFK: DataTypes.INTEGER,
-      estado: DataTypes.STRING,
+      estado: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: "emitida",
+        validate: {
+          isIn: {
+            args: [ESTADOS_FACTURA],
+            msg: `El estado debe ser uno de: ${ESTADOS_FACTURA.join(", ")}`,
+          },
+        },
+      },
       total: DataTypes.DECIMAL,
     },
     {

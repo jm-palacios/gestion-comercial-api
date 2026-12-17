@@ -40,4 +40,8 @@ Object.keys(db).forEach(modelName => {
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;
 
+if (sequelize.getDialect() === "sqlite") {
+  sequelize.query("PRAGMA foreign_keys = ON;");
+}
+
 module.exports = db;

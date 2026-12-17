@@ -20,6 +20,13 @@ module.exports = {
       },
       idLocalidadFK: {
         type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Localidades",
+          key: "idPK"
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       createdAt: {
         allowNull: false,

@@ -20,6 +20,13 @@ module.exports = {
       },
       idProveedorFK: {
         type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Proveedores",
+          key: "idPK"
+        },
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE"
       },
       createdAt: {
         allowNull: false,
